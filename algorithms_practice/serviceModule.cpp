@@ -1,0 +1,108 @@
+#include <iostream>
+#include <string>
+#include "serviceModule.h"
+
+const void const printArray(const int *arrayForPrinting, int size) {
+ 
+	std::cout << "[ ";
+		for (int i = 0;i < size;++i) {
+			std::cout << " " << arrayForPrinting[i] << " ";
+		};
+		std::cout << " ]" << std::endl;
+}
+
+void swapValues(int &a, int &b) {
+	int temp = a;
+	a = b;
+	b = temp;
+}
+
+void swapValuesInArrayByIndex(int* array, int posOne, int posTwo)
+{
+	int temp = array[posOne];
+	array[posOne] = array[posTwo];
+	array[posTwo] = temp;
+}
+
+const int getMinimumInSegment(int* array, int startPosition, int arraySize)
+{
+	int arrayMinimumValue = array[startPosition];
+	for (int i = startPosition; i < arraySize; i++)
+	{
+		if (array[i] < arrayMinimumValue)
+		{
+			arrayMinimumValue = array[i];
+		}
+	}
+	return arrayMinimumValue;
+}
+
+const int getLargestElement(int a, int b) {
+	if (a > b) return a;
+	return b;
+}
+
+const int getLargestElementIndex(ArrayElement &a, ArrayElement &b) {
+	if (a.getValue() > b.getValue()) return a.getIndex();
+	return b.getIndex();
+};
+
+const int getArrayMinimum(int* array, int size)
+{
+	int currentMinimum = array[0];
+
+	for (int i = 0; i < size; ++i)
+	{
+		if (array[i] < currentMinimum)
+		{
+			currentMinimum = array[i];
+		}
+	}
+
+	return currentMinimum;
+}
+
+const int getArrayMaximum(int* array, int size)
+{
+	int currentMaximum = array[0];
+
+	for (int i = 0; i < size; ++i)
+	{
+		if (array[i] > currentMaximum)
+		{
+			currentMaximum = array[i];
+		}
+	}
+
+	return currentMaximum;
+}
+
+void copyArray(int* array, int* arraySecond, int size) {
+	for (int i = 0;i < size;++i) {
+		array[i] = arraySecond[i];
+	}
+}
+
+const int getDigitByIndex(int number, int index) {
+	number = std::abs(number);
+	for (int i = 0; i < index; i++) {
+		number /= 10;
+	}
+	return number % 10;
+}
+
+const int getAmountOfDigits(int number) {
+	if (number == 0) {
+		return 1;
+	}
+
+	number = std::abs(number);
+	int count = 0;
+
+	while (number > 0) {
+		number /= 10;
+		count++;
+	}
+
+	return count;
+}

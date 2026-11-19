@@ -1,2 +1,26 @@
+# Visual Studio User & Cache Files (Massive SQLite IntelliSense databases!)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compiled Binaries & Intermediate Object Files (.obj, .exe, .pdb, .ilk)
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
 *.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+
+# Other Local IDE & Linter Folders Visible in Your Directory
 .vscode/
+.trunk/
+CppProperties.json

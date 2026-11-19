@@ -1,0 +1,16 @@
+#pragma once
+
+// BASIC SORTINC CLUSTER
+void bubbleSortArrayAsc(int* array, int size);
+void insertionSortArrayAsc(int* array, int size);
+void selectionSortArrayAsc(int* array, int size);
+
+// DIVIDE AND CONQUER SORTING CLUSTER
+void heapSortArrayAsc(int* array, int size);
+void mergeSortArrayAsc(int* array, int size);
+void quickSortArrayAsc(int* array, int size);
+
+// NON-COMPARISON SORTING CLUSTER
+void countingSortArrayAsc(int* array, int size);
+void radixSortArrayAsc(int* array, int size);
+void bucketSortArrayAsc(int* array, int size);

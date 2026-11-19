@@ -1,0 +1,61 @@
+#include <iostream>
+#include "serviceModule.h"
+#include "sortingModule.h"
+
+int main()
+{   
+    // 1. BUBBLE SORT CHECK
+    int arrayForBubbleSort[] = { 1,5,9,3,4,2 };
+    bubbleSortArrayAsc(arrayForBubbleSort, 6);
+    std::cout << "1. BUBBLE SORTED ARRAY :" << std::endl;
+    printArray(arrayForBubbleSort, 6);
+
+    // 2. INSERTION SORT CHECK
+    int arrayForInsertionSort[] = { 8,17,0,55,17,4,7,8 };
+    insertionSortArrayAsc(arrayForInsertionSort, 8);
+    std::cout << "2. INSERTION SORTED ARRAY: " << std::endl;
+    printArray(arrayForInsertionSort, 8);
+
+    // 3. SELECTION SORT CHECK
+    int arrayForSelectionSort[] = { 15,154,17,2,47,8,5,3 };
+    selectionSortArrayAsc(arrayForSelectionSort, 8);
+    std::cout << "3. SELECTION SORTED ARRAY: " << std::endl;
+    printArray(arrayForSelectionSort, 8);
+
+    // 4. HEAP SORT CHECK
+    int arrayForHeapSort[] = { 560,25,18,2,0,1,1,3 };
+    heapSortArrayAsc(arrayForHeapSort, 8);
+    std::cout << "4. HEAP SORTED ARRAY: " << std::endl;
+    printArray(arrayForHeapSort, 8);   
+
+    // 5. MERGE SORT CHECK
+    int arrayForMergeSort[] = { 17,14,143,2, 0,22 };
+    mergeSortArrayAsc(arrayForMergeSort, 6);
+    std::cout << "5. MERGE SORTED ARRAY: " << std::endl;
+    printArray(arrayForMergeSort, 6);
+
+    // 6. QUICK SORT CHECK
+    int arrayForQuickSort[] = { 25,4,156,2,0,1,1,3 };
+    quickSortArrayAsc(arrayForQuickSort, 8);
+    std::cout << "6. QUICK SORTED ARRAY: " << std::endl;
+    printArray(arrayForQuickSort, 8);
+
+    // 7. COUNTING SORT CHECK
+    int arrayForCountSort[] = { 5,5,6,11,456,9,15,152,0,0 };
+    countingSortArrayAsc(arrayForCountSort, 10);
+    std::cout << "7. COUNTING SORTED ARRAY: " << std::endl;
+    printArray(arrayForCountSort, 10);
+
+    // 8. RADIX SORT CHECK
+    int arrayForRadixSort[] = { 18,32,14,58,29,176,18,0,0,3};
+    radixSortArrayAsc(arrayForRadixSort, 10);
+    std::cout << "8. RADIX SORTED ARRAY: " << std::endl;
+    printArray(arrayForRadixSort, 10);
+
+    // 9. BUCKET SORT CHECK
+    int arrayForBucketSort[] = { 6,4,4,18,526,79,78,0,0,0,1 };
+    bucketSortArrayAsc(arrayForBucketSort, 11);
+    std::cout << "9. BUCKET SORTED ARRAY: " << std::endl;
+    printArray(arrayForBucketSort, 11);
+
+}

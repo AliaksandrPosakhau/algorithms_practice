@@ -1,0 +1,14 @@
+#pragma once
+#include "ArrayElement.h"
+
+const void const printArray(const int* arrayForPrinting, int size);
+void swapValues(int& a, int& b);
+void swapValuesInArrayByIndex(int* array, int firstValuePosition, int secondValuePosition);
+const int getMinimumInSegment(int* array, int startPosition, int arraySize);
+const int getLargestElement(int a, int b);
+const int getLargestElementIndex(ArrayElement& a, ArrayElement& b);
+const int getArrayMinimum(int* array, int size);
+const int getArrayMaximum(int* array, int size);
+void copyArray(int* array, int* arraySecond, int size);
+const int getDigitByIndex(int number, int index);
+const int getAmountOfDigits(int number);
