@@ -2,8 +2,15 @@
 #include "serviceModule.h"
 #include "sortingModule.h"
 
+#include <GLFW/glfw3.h>
+
+
 int main()
 {   
+    // 0. STATIC LINKING LIB CHECK: 
+    int staticLinkLibStatus = glfwInit();
+    std::cout << "STATIC LINKING LIB CHECK STATUS :" << staticLinkLibStatus  <<std::endl;
+
     // 1. BUBBLE SORT CHECK
     int arrayForBubbleSort[] = { 1,5,9,3,4,2 };
     bubbleSortArrayAsc(arrayForBubbleSort, 6);
