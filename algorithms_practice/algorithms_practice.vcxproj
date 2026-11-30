@@ -145,6 +145,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="advanced_and_hybrid_sorting_cluster.cpp" />
     <ClCompile Include="arrayElement.cpp" />
     <ClCompile Include="Bucket.cpp" />
     <ClCompile Include="divide_and_conquer_sorting_cluster.cpp" />

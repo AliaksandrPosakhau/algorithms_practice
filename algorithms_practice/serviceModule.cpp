@@ -24,6 +24,42 @@ void swapValuesInArrayByIndex(int* array, int posOne, int posTwo)
 	array[posTwo] = temp;
 }
 
+// NB - THIS METHOD WORKS ONLY WITH PREVIOUSLY SORTED ARRAYS! IF ARRAYS NOT BE SORTED THE RESULTS OF THIS METHOD WILL BE INCORRECT!
+void mergeTwoArraysWithSorting(int* targetArray, int* firstArray, int sizeOfFirstArray, int* secondArray, int sizeOfSecondArray)
+{
+	int sizeOfSummaryArray = sizeOfFirstArray + sizeOfSecondArray;
+	int i = 0, j = 0, k = 0;
+
+	while (i < sizeOfFirstArray && j < sizeOfSecondArray)
+	{
+		if (firstArray[i] <= secondArray[j])
+		{
+			targetArray[k] = firstArray[i];
+			i++;
+		}
+		else
+		{
+			targetArray[k] = secondArray[j];
+			j++;
+		}
+		k++;
+	}
+
+	while (i < sizeOfFirstArray)
+	{
+		targetArray[k] = firstArray[i];
+		i++;
+		k++;
+	}
+
+	while (j < sizeOfSecondArray)
+	{
+		targetArray[k] = secondArray[j];
+		j++;
+		k++;
+	}
+}
+
 const int getMinimumInSegment(int* array, int startPosition, int arraySize)
 {
 	int arrayMinimumValue = array[startPosition];

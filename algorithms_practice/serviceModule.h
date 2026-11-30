@@ -4,6 +4,7 @@
 const void const printArray(const int* arrayForPrinting, int size);
 void swapValues(int& a, int& b);
 void swapValuesInArrayByIndex(int* array, int firstValuePosition, int secondValuePosition);
+void mergeTwoArraysWithSorting(int* targetArray, int* firstArray, int sizeOfFirstArray, int* secondArray, int sizeOfSecondArray);
 const int getMinimumInSegment(int* array, int startPosition, int arraySize);
 const int getLargestElement(int a, int b);
 const int getLargestElementIndex(ArrayElement& a, ArrayElement& b);

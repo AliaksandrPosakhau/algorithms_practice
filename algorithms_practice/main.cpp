@@ -65,4 +65,10 @@ int main()
     std::cout << "9. BUCKET SORTED ARRAY: " << std::endl;
     printArray(arrayForBucketSort, 11);
 
+    // 10. TIM SORT CHECK
+    int arrayForTimSort[] = { 1239,9,15,18,4,0,0,4,6 };
+    timSortArrayAsc(arrayForTimSort, 9);
+    std::cout << "10. TIM SORTED ARRAY: " << std::endl;
+    printArray(arrayForTimSort, 9);
+
 }

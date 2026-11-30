@@ -14,3 +14,6 @@ void quickSortArrayAsc(int* array, int size);
 void countingSortArrayAsc(int* array, int size);
 void radixSortArrayAsc(int* array, int size);
 void bucketSortArrayAsc(int* array, int size);
+
+// ADVANCED AND HYBRID SORTING CLUSTER
+void timSortArrayAsc(int* array, int size);
