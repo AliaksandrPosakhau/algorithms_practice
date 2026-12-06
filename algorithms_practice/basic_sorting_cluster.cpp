@@ -22,6 +22,12 @@ void insertionSortArrayAsc(int* array, int size)
 {
 	if (!array || size <= 1) return;
 
+	if (size==2) {
+		if (array[0]>array[1]) {
+			swapValues(array[0],array[1]);
+		}
+	}
+
 	for (int i = 1; i < size; ++i) {
 		int currentElementIndex = i;
 		int previousElementIndex = i - 1;

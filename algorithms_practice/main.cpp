@@ -76,4 +76,12 @@ int main()
     std::cout << "11. INTROSPECTIVE SORTED ARRAY: " << std::endl;
     printArray(arrayForIntroSort, 15);
 
+    // 12. SHELL SORT CHECK
+    int arrayForShellSort[] = { 7,15,1,0,8,6,562,4,7,222 };
+    shellSortArrayAsc(arrayForShellSort, 10);
+    std::cout << "12. SHELL SORTED ARRAY: " << std::endl;
+    printArray(arrayForShellSort, 10);
+
+
+
 }
