@@ -42,6 +42,9 @@
     <ClCompile Include="advanced_and_hybrid_sorting_cluster.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="specialized_sorting_cluster.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="serviceModule.h">

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 #include "serviceModule.h"
 #include "sortingModule.h"
 
@@ -136,4 +137,66 @@ void timSortArrayAsc(int* array, int size) {
 		}
 		
 	}	
+}
+
+
+// ==============================================    INTROSPECTIVE SORT ALGORITHM IMPLEMENTATION
+
+
+namespace {
+
+	// Median-of-Three pivot selection: prevents worst-case splits on sorted/reverse-sorted slices
+	int medianOfThreePartition(int* array, int left, int right) {
+		const int mid = left + (right - left) / 2;
+
+		if (array[mid] < array[left])  swapValues(array[left], array[mid]);
+		if (array[right] < array[left]) swapValues(array[left], array[right]);
+		if (array[mid] < array[right]) swapValues(array[mid], array[right]);
+		// Now array[left] <= array[right] <= array[mid], so array[right] holds the median pivot!
+
+		const int pivot = array[right];
+		int storeIndex = left;
+
+		for (int j = left; j < right; ++j) {
+			if (array[j] <= pivot) {
+				swapValues(array[storeIndex], array[j]);
+				++storeIndex;
+			}
+		}
+		swapValues(array[storeIndex], array[right]);
+		return storeIndex;
+	}
+
+	// Core IntroSort recursive engine with depth-limit fallback
+	void introSortImpl(int* array, int left, int right, int depthLimit) {
+		const int sliceSize = right - left + 1;
+
+		// 1. Tiny-slice cutoff: Insertion Sort wins in L1 CPU cache (threshold = 16)
+		if (sliceSize <= 16) {
+			if (sliceSize > 1) {
+				insertionSortArrayAsc(array + left, sliceSize);
+			}
+			return;
+		}
+
+		// 2. Recursion depth limit reached: abort QuickSort and guarantee O(N log N) via HeapSort
+		if (depthLimit == 0) {
+			heapSortArrayAsc(array + left, sliceSize);
+			return;
+		}
+
+		// 3. Standard QuickSort divide-and-conquer step
+		const int pivotIndex = medianOfThreePartition(array, left, right);
+		introSortImpl(array, left, pivotIndex - 1, depthLimit - 1);
+		introSortImpl(array, pivotIndex + 1, right, depthLimit - 1);
+	}
+
+} // namespace
+
+void introSortArrayAsc(int* array, int size) {
+	if (array == nullptr || size <= 1) {
+		return;
+	}	 
+	const int maxDepth = 2 * static_cast<int>(std::log2(size));
+	introSortImpl(array, 0, size - 1, maxDepth);
 }

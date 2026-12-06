@@ -1,7 +1,6 @@
 #include <iostream>
 #include "serviceModule.h"
 #include "sortingModule.h"
-
 #include <GLFW/glfw3.h>
 
 
@@ -70,5 +69,11 @@ int main()
     timSortArrayAsc(arrayForTimSort, 9);
     std::cout << "10. TIM SORTED ARRAY: " << std::endl;
     printArray(arrayForTimSort, 9);
+
+    // 11. INTROSPECTIVE SORT CHECK
+    int arrayForIntroSort[] = { 17,15,18,26,72,14,3,5,9,18,5,0,0,0,3 };
+    introSortArrayAsc(arrayForIntroSort, 15);
+    std::cout << "11. INTROSPECTIVE SORTED ARRAY: " << std::endl;
+    printArray(arrayForIntroSort, 15);
 
 }

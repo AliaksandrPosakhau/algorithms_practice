@@ -154,6 +154,7 @@
     <ClCompile Include="non_comparison_sorting_cluster.cpp" />
     <ClCompile Include="serviceModule.cpp" />
     <ClCompile Include="sortingElement.cpp" />
+    <ClCompile Include="specialized_sorting_cluster.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="arrayElement.h" />

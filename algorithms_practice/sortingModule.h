@@ -17,3 +17,4 @@ void bucketSortArrayAsc(int* array, int size);
 
 // ADVANCED AND HYBRID SORTING CLUSTER
 void timSortArrayAsc(int* array, int size);
+void introSortArrayAsc(int* array, int size);
