@@ -82,6 +82,10 @@ int main()
     std::cout << "12. SHELL SORTED ARRAY: " << std::endl;
     printArray(arrayForShellSort, 10);
 
-
+    // 13. PANCAKE SORT CHECK
+    int arrayForPancakeSort[] = { 8,13,0,0,6,26,15,1,4,2,3,6 };
+    pancakeSortArrayAsc(arrayForPancakeSort, 12);
+    std::cout << "13. PANCAKE SORTED ARRAY: " << std::endl;
+    printArray(arrayForPancakeSort, 12);
 
 }

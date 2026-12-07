@@ -113,6 +113,23 @@ const int getArrayMaximum(int* array, int size)
 	return currentMaximum;
 }
 
+const ArrayElement getMaximumArrayelement(int* array, int size)
+{
+	int currentMaximum = array[0];
+	ArrayElement maximumElement(currentMaximum,0);
+
+	for (int i = 0; i < size; ++i)
+	{
+		if (array[i] > currentMaximum)
+		{
+			currentMaximum = array[i];
+			maximumElement.setIndex(i);
+			maximumElement.setValue(currentMaximum);
+		}
+	}
+	return maximumElement;
+}
+
 void copyArray(int* array, int* arraySecond, int size) {
 	for (int i = 0;i < size;++i) {
 		array[i] = arraySecond[i];
@@ -141,4 +158,21 @@ const int getAmountOfDigits(int number) {
 	}
 
 	return count;
+}
+
+void reverseSubarray(int* array, int startPosition, int endPosition) {
+	
+	if (startPosition == endPosition) {
+		return;
+	} 
+	else if ((endPosition-startPosition)==1) {
+		swapValues(array[startPosition], array[endPosition]);
+		return;
+	}
+	else {
+		swapValues(array[startPosition], array[endPosition]);
+		startPosition++;
+		endPosition--;
+		reverseSubarray(array, startPosition, endPosition);
+	}
 }

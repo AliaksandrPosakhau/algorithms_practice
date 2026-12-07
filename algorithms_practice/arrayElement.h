@@ -10,4 +10,7 @@ public:
 
     int getValue() const;
     int getIndex() const;
+
+    void setValue(int value);
+    void setIndex(int index);
 }; 

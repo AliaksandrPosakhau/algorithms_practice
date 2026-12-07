@@ -4,9 +4,7 @@
 #include <cmath>
 #include "serviceModule.h"
 #include "sortingModule.h"
-
-
-// shell sort
+ 
 void shellSortArrayAsc(int* array, int size) {
 	if (size == 0) {
 		return;
@@ -37,5 +35,13 @@ void shellSortArrayAsc(int* array, int size) {
 	}
 }
 
-// pancake sort
+void pancakeSortArrayAsc(int* array, int size) {
+	for (int i = size;i > 1;--i) {
+		ArrayElement maximum = getMaximumArrayelement(array, i);
+		reverseSubarray(array, 0, maximum.getIndex());
+		reverseSubarray(array, 0, i - 1);
+	}
+}
+
+
 // bogo sort

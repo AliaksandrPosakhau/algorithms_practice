@@ -11,3 +11,10 @@ int ArrayElement::getValue() const {
 int ArrayElement::getIndex() const {
     return currentIndex;
 }
+
+void ArrayElement::setValue(int value) {
+    ArrayElement::currentValue = value;
+}
+void ArrayElement::setIndex(int index) {
+    ArrayElement::currentIndex = index;
+}
