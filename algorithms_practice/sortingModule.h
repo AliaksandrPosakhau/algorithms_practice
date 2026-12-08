@@ -22,3 +22,4 @@ void introSortArrayAsc(int* array, int size);
 // SPECIALIZED SORTING CLUSTER
 void shellSortArrayAsc(int* array, int size);
 void pancakeSortArrayAsc(int* array, int size);
+void bogoSortArrayAsc(int* array, int size);

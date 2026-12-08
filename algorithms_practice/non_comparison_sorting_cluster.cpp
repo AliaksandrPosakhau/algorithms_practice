@@ -205,8 +205,8 @@ void radixSortArrayAsc(int* array, int size) {
         SortingElement* structure = getStructure(array, size, i);
         SortingElement* sortedStructure = sortStructure(structure, size);
 
-        for (int i = 0; i < size; ++i) {
-            array[i] = structure[i].getOriginalValue();
+        for (int j = 0; j < size; ++j) {
+            array[j] = sortedStructure[j].getOriginalValue();
         }       
         
         delete[] structure;

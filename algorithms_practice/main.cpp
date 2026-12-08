@@ -88,4 +88,10 @@ int main()
     std::cout << "13. PANCAKE SORTED ARRAY: " << std::endl;
     printArray(arrayForPancakeSort, 12);
 
+    // 14. BOGO SORT CHECK
+    int arrayForBogoSort[] = { 6,8,7 };
+    bogoSortArrayAsc(arrayForBogoSort, 3);
+    std::cout << "14. BOGO SORTED ARRAY: " << std::endl;
+    printArray(arrayForBogoSort, 3);
+
 }

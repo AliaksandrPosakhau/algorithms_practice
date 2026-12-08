@@ -15,3 +15,4 @@ void copyArray(int* array, int* arraySecond, int size);
 const int getDigitByIndex(int number, int index);
 const int getAmountOfDigits(int number);
 void reverseSubarray(int* array, int startPosition, int endPosition);
+bool isArraySortedAsc(int* array, int size);

@@ -176,3 +176,12 @@ void reverseSubarray(int* array, int startPosition, int endPosition) {
 		reverseSubarray(array, startPosition, endPosition);
 	}
 }
+
+bool isArraySortedAsc(int* array, int size) {	
+	for (int i = 0;i+1 < size;++i) {
+		if (array[i] > array[i + 1]) {
+			return false;
+		}
+	}	 
+	return true;
+}

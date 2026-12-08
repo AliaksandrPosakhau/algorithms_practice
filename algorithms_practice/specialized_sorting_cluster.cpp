@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include <random>
 #include "serviceModule.h"
 #include "sortingModule.h"
  
@@ -43,5 +44,23 @@ void pancakeSortArrayAsc(int* array, int size) {
 	}
 }
 
+void bogoSortArrayAsc(int* array, int size) {
+	bool isArraySorted = isArraySortedAsc(array, size);
+	if (isArraySorted) {
+		return;
+	}
+	else 		 	
+	{
+				std::random_device rd;
+				std::mt19937 rng(rd());
+				std::uniform_int_distribution<int> dist(0, size-1);
 
-// bogo sort
+				while (isArraySorted==false) {
+					for (int i = size - 1;i > 0;i--) {						
+						const int j = dist(rng);
+						swapValues(array[i], array[j]);
+						isArraySorted = isArraySortedAsc(array, size);
+				}				
+		}				 		 
+	}		 
+}
