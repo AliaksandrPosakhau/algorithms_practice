@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <random>
+#include <fstream>
+#include <string>
 #include "serviceModule.h"
 #include "sortingModule.h"
  
@@ -63,4 +65,113 @@ void bogoSortArrayAsc(int* array, int size) {
 				}				
 		}				 		 
 	}		 
+}
+
+
+int* getBufferArray(int* array, int startPosition, int endPosition) {
+	const int actualCount = endPosition - startPosition;
+	int* bufferArray = new int[actualCount];
+
+	for (int i = 0; i < actualCount; ++i) {
+		bufferArray[i] = array[startPosition + i];
+	}
+	return bufferArray;
+}
+
+void writeBufferToFile(const int* bufferArray, int count, const std::string& filename) {
+	std::ofstream outFile(filename);
+	if (!outFile.is_open()) {
+		std::cerr << "[Error] Could not open file for writing: " << filename << "\n";
+		return;
+	}
+
+	for (int i = 0; i < count; ++i) {
+		outFile << bufferArray[i] << "\n";
+	}	 
+}
+
+// Opens all temp files into runFiles, allocates trackerArray,
+// reads the first integer from each file into trackerArray, and returns it.
+int* getTrackerArray(const std::vector<std::string>& tempFilenames, std::vector<std::ifstream>& runFiles) {
+	const int k = static_cast<int>(tempFilenames.size());
+	runFiles.resize(k);
+
+	int* trackerArray = new int[k];
+
+	for (int i = 0; i < k; ++i) {
+		runFiles[i].open(tempFilenames[i]);
+
+		int firstNumber = 0;
+		if (runFiles[i].is_open() && (runFiles[i] >> firstNumber)) {
+			trackerArray[i] = firstNumber;
+		}
+		else {
+			trackerArray[i] = INT_MAX;
+		}
+	}
+	return trackerArray;
+}
+
+void writeValueToFile(std::ofstream& outFile, const int value) {
+	if (outFile.is_open()) {
+		outFile << value << " ";
+	}
+}
+
+void externalSortArrayAsc(int* array, int size) {
+	const int bufferSize = 3;
+	std::vector<std::string> tempFilenames;
+	int runIndex = 0;
+
+	for (int startPosition = 0; startPosition < size; startPosition += bufferSize) {
+		const int endPosition = std::min(startPosition + bufferSize, size);
+		const int actualCount = endPosition - startPosition;
+
+		int* bufferArray = getBufferArray(array, startPosition, endPosition);
+		quickSortArrayAsc(bufferArray, actualCount);
+
+		std::string filename = "run_" + std::to_string(runIndex++) + ".txt";
+		writeBufferToFile(bufferArray, actualCount, filename);
+		tempFilenames.push_back(filename);		
+		delete[] bufferArray;
+	}
+
+	std::vector<std::ifstream> runFiles;
+	int* trackerArray = getTrackerArray(tempFilenames, runFiles);
+	const int k = static_cast<int>(tempFilenames.size());
+
+	
+	std::ofstream outFile("sorted_output.txt");
+	int outputIndex = 0;
+
+	while (true) {
+		// 1. Get minimum from tracker array
+		ArrayElement minimum = getMinimumArrayElement(trackerArray, k);
+
+		// 2. Stop when every file has reached EOF (INT_MAX)
+		if (minimum.getValue() == INT_MAX) {
+			break;
+		}
+
+		// 3. Record minimum to output file AND back into array
+		writeValueToFile(outFile, minimum.getValue());
+		array[outputIndex++] = minimum.getValue();
+
+		// 4. Advance horizontally in runFiles[minIndex]
+		const int minIndex = minimum.getIndex();
+		int nextValue = 0;
+		if (runFiles[minIndex] >> nextValue) {
+			trackerArray[minIndex] = nextValue;
+		}
+		else {
+			trackerArray[minIndex] = INT_MAX;
+		}
+	}
+
+	outFile.close();
+	delete[] trackerArray;
+	for (int i = 0; i < k; ++i) {
+		runFiles[i].close();
+		std::remove(tempFilenames[i].c_str());
+	}	 
 }

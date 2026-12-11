@@ -113,7 +113,7 @@ const int getArrayMaximum(int* array, int size)
 	return currentMaximum;
 }
 
-const ArrayElement getMaximumArrayelement(int* array, int size)
+ArrayElement getMaximumArrayelement(const int* array, int size)
 {
 	int currentMaximum = array[0];
 	ArrayElement maximumElement(currentMaximum,0);
@@ -128,6 +128,23 @@ const ArrayElement getMaximumArrayelement(int* array, int size)
 		}
 	}
 	return maximumElement;
+}
+
+ArrayElement getMinimumArrayElement(const int* array, int size)
+{
+	int currentMinimum = array[0];
+	ArrayElement minimumElement(currentMinimum, 0);
+
+	for (int i = 0; i < size; ++i)
+	{
+		if (array[i] < currentMinimum)
+		{
+			currentMinimum = array[i];
+			minimumElement.setIndex(i);
+			minimumElement.setValue(currentMinimum);
+		}
+	}
+	return minimumElement;
 }
 
 void copyArray(int* array, int* arraySecond, int size) {

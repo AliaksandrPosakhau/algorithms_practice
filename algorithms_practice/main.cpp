@@ -94,4 +94,10 @@ int main()
     std::cout << "14. BOGO SORTED ARRAY: " << std::endl;
     printArray(arrayForBogoSort, 3);
 
+    // 15. EXTERNAL SORT CHECK
+    int arrayForExternalSort[] = { 1,4,3,  7,8,9,  0,6,5,  10,95,72};
+    externalSortArrayAsc(arrayForExternalSort, 12);
+    std::cout << "15. EXTERNAL SORTED ARRAY: " << std::endl;
+    printArray(arrayForExternalSort, 12);
+
 }
