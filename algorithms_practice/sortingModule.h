@@ -24,3 +24,6 @@ void shellSortArrayAsc(int* array, int size);
 void pancakeSortArrayAsc(int* array, int size);
 void bogoSortArrayAsc(int* array, int size);
 void externalSortArrayAsc(int* array, int size);
+
+// ADDITIONAL SORTING TASK
+void cogitatorSortArrayAsc(int* array, int size, int bufferSize);

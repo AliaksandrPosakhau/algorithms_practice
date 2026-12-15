@@ -1,7 +1,14 @@
 #pragma once
 #include "ArrayElement.h"
+#include <vector>
+ 
 
+void log(const char* text);
+void log(const std::string& text);
+void log(int number);
+void log(char symbol);
 const void const printArray(const int* arrayForPrinting, int size);
+void printVector(const std::vector<int>& vector);
 void swapValues(int& a, int& b);
 void swapValuesInArrayByIndex(int* array, int firstValuePosition, int secondValuePosition);
 void mergeTwoArraysWithSorting(int* targetArray, int* firstArray, int sizeOfFirstArray, int* secondArray, int sizeOfSecondArray);

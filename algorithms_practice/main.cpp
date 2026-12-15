@@ -2,6 +2,9 @@
 #include "serviceModule.h"
 #include "sortingModule.h"
 #include <GLFW/glfw3.h>
+#include <string>
+#include <functional>
+#include <vector>
 
 
 int main()
@@ -99,5 +102,10 @@ int main()
     externalSortArrayAsc(arrayForExternalSort, 12);
     std::cout << "15. EXTERNAL SORTED ARRAY: " << std::endl;
     printArray(arrayForExternalSort, 12);
-
+    
+    // 16. COGITATOR SORT CHECK    
+    int arrayForCogitatorlSort[] = { 0,6,2,1,5,8,    4,6,2,9,17,11,     23,15,4  }; 
+    cogitatorSortArrayAsc(arrayForCogitatorlSort, 15, 6);
+    std::cout << "15. COGITATOR SORTED ARRAY: " << std::endl;
+    printArray(arrayForCogitatorlSort, 15);
 }

@@ -1,14 +1,40 @@
 #include <iostream>
 #include <string>
+#include <vector>
 #include "serviceModule.h"
 
-const void const printArray(const int *arrayForPrinting, int size) {
+void log(const char* text) {
+	std::cout << text << '\n';
+}
+
+void log(const std::string& text) {
+	std::cout << text << '\n';
+}
+
+void log(int number) {
+	std::cout << number << '\n';
+}
+
+void log(char symbol) {
+	std::cout << symbol << '\n';
+}
+
+void const printArray(const int *arrayForPrinting, int size) {
  
 	std::cout << "[ ";
 		for (int i = 0;i < size;++i) {
 			std::cout << " " << arrayForPrinting[i] << " ";
 		};
 		std::cout << " ]" << std::endl;
+}
+
+void printVector(const std::vector<int>& vector) 
+{
+	std::cout << "[ ";
+	for (int i = 0;i < vector.size();++i) {
+		std::cout << " " << vector[i] << " ";
+	};
+	std::cout << " ]" << std::endl;
 }
 
 void swapValues(int &a, int &b) {
