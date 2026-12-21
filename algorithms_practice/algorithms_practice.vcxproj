@@ -153,6 +153,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="basic_sorting_cluster.cpp" />
     <ClCompile Include="non_comparison_sorting_cluster.cpp" />
+    <ClCompile Include="search_cluster.cpp" />
     <ClCompile Include="serviceModule.cpp" />
     <ClCompile Include="sortingElement.cpp" />
     <ClCompile Include="specialized_sorting_cluster.cpp" />
@@ -160,6 +161,7 @@
   <ItemGroup>
     <ClInclude Include="arrayElement.h" />
     <ClInclude Include="Bucket.h" />
+    <ClInclude Include="searchModule.h" />
     <ClInclude Include="serviceModule.h" />
     <ClInclude Include="sortingElement.h" />
     <ClInclude Include="sortingModule.h" />

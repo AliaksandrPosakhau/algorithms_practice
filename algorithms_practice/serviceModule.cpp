@@ -28,6 +28,15 @@ void const printArray(const int *arrayForPrinting, int size) {
 		std::cout << " ]" << std::endl;
 }
 
+void const printArrayCluster(const int* arrayForPrinting, int startPoint, int endPoint) {
+
+	std::cout << "[ ";
+	for (int i = startPoint;i <= endPoint;++i) {
+		std::cout << " " << arrayForPrinting[i] << " ";
+	};
+	std::cout << " ]" << std::endl;
+}
+
 void printVector(const std::vector<int>& vector) 
 {
 	std::cout << "[ ";
