@@ -115,6 +115,8 @@ int main()
     
     // SECTOR II. SEARCH ALGORITHMS
     {
+        int exemplaryArray[] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24};
+
         // 2.1. LINEAR SEARCH
         int linearSearchTarget = 128;
         int arrayForLinearSearch[]= {7,5,14,0,1,128,1,8,9,3};
@@ -128,6 +130,14 @@ int main()
         printArray(arrayForBinarySearch,15);
         int binaryTargetIndex = binarySearchArray(arrayForBinarySearch, 15, binaryrSearchTarget);
         std::cout << "ELEMENT " << binaryrSearchTarget << " FOUND IN BINARY SEARCH ARRAY AT INDEX " << binaryTargetIndex << std::endl;
+
+        // 2.3. EXPONENTIAL SEARCH
+        int exponentialSearchTarget =18;
+        int arrayForExponentialSearch[] = { 175,261,14,25,76,  1,4,5,6,8,   17,23,96,9,0,  0,0,0,7,4,  2,18,26,35,4};
+        quickSortArrayAsc(arrayForExponentialSearch, 25);
+        printArray(arrayForExponentialSearch, 25);        
+        int exponentialTargetIndex = exponentiallySearchArray(arrayForExponentialSearch, 25, exponentialSearchTarget);
+        std::cout << "ELEMENT " << exponentialSearchTarget << " FOUND IN EXPONENTIAL SEARCH ARRAY AT INDEX " << exponentialTargetIndex << std::endl;
     }
 }
 
