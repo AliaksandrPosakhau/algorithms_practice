@@ -121,13 +121,14 @@ int main()
         int linearSearchTarget = 128;
         int arrayForLinearSearch[]= {7,5,14,0,1,128,1,8,9,3};
         int linearTargetIndex = linearSearchArray(arrayForLinearSearch,10, linearSearchTarget);
+        printArrayWithIndexes(arrayForLinearSearch, 10);
         std::cout << "ELEMENT " << linearSearchTarget << " FOUND IN LINEAR SEARCH ARRAY AT INDEX " << linearTargetIndex << std::endl;
 
         // 2.2. BINARY SEARCH
         int binaryrSearchTarget = 4;
         int arrayForBinarySearch[] = { 1,7,0,11,26,14,5,6,4,56,8,25,122,35,24 };        
         quickSortArrayAsc(arrayForBinarySearch,15);
-        printArray(arrayForBinarySearch,15);
+        printArrayWithIndexes(arrayForBinarySearch,15);
         int binaryTargetIndex = binarySearchArray(arrayForBinarySearch, 15, binaryrSearchTarget);
         std::cout << "ELEMENT " << binaryrSearchTarget << " FOUND IN BINARY SEARCH ARRAY AT INDEX " << binaryTargetIndex << std::endl;
 
@@ -135,9 +136,17 @@ int main()
         int exponentialSearchTarget =18;
         int arrayForExponentialSearch[] = { 175,261,14,25,76,  1,4,5,6,8,   17,23,96,9,0,  0,0,0,7,4,  2,18,26,35,4};
         quickSortArrayAsc(arrayForExponentialSearch, 25);
-        printArray(arrayForExponentialSearch, 25);        
+        printArrayWithIndexes(arrayForExponentialSearch, 25);
         int exponentialTargetIndex = exponentiallySearchArray(arrayForExponentialSearch, 25, exponentialSearchTarget);
         std::cout << "ELEMENT " << exponentialSearchTarget << " FOUND IN EXPONENTIAL SEARCH ARRAY AT INDEX " << exponentialTargetIndex << std::endl;
+
+        // 2.3. INTERPOLATION SEARCH
+        int interpolationSearchTarget = 129;
+        int arrayForInterpolationSearch[] = { 7,5,14,25,2,  1,4,5,6,8,   1,23,2,9,0,  0,0,0,7,4,  2,18,26,35,4 };
+        quickSortArrayAsc(arrayForInterpolationSearch, 25);
+        printArrayWithIndexes(arrayForInterpolationSearch, 25);
+        int interpolationTargetIndex = interpolationSearchArray(arrayForInterpolationSearch, 25, interpolationSearchTarget);
+        std::cout << "ELEMENT " << interpolationSearchTarget << " FOUND IN INTERPOLATION SEARCH ARRAY AT INDEX " << interpolationTargetIndex << std::endl;
     }
 }
 

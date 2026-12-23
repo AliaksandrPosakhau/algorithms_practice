@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <iomanip>
+#include <algorithm>
 #include "serviceModule.h"
 
 void log(const char* text) {
@@ -35,6 +37,37 @@ void const printArrayCluster(const int* arrayForPrinting, int startPoint, int en
 		std::cout << " " << arrayForPrinting[i] << " ";
 	};
 	std::cout << " ]" << std::endl;
+}
+
+void printArrayWithIndexes(const int* array, const int size) {
+	std::cout << " " << std::endl;
+	std::cout << " " << std::endl;
+	if (array == nullptr || size <= 0) {
+		std::cout << "elements : [ ]" << std::endl;
+		std::cout << "indexes  : [ ]" << std::endl;
+		return;
+	}
+
+	int maxTokenLength = 1;
+	for (int i = 0; i < size; ++i) {
+		int valueLen = static_cast<int>(std::to_string(array[i]).length());
+		int indexLen = static_cast<int>(std::to_string(i).length());
+		maxTokenLength = std::max({ maxTokenLength, valueLen, indexLen });
+	}
+		
+	const int columnWidth = maxTokenLength + 2;
+	
+	std::cout << "elements : [";
+	for (int i = 0; i < size; ++i) {
+		std::cout << std::setw(columnWidth) << array[i];
+	}
+	std::cout << "  ]" << std::endl;
+		
+	std::cout << "indexes  : [";
+	for (int i = 0; i < size; ++i) {
+		std::cout << std::setw(columnWidth) << i;
+	}
+	std::cout << "  ]" << std::endl; 
 }
 
 void printVector(const std::vector<int>& vector) 

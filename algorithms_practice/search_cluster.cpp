@@ -105,3 +105,56 @@ int exponentiallySearchArray(const int* array, const int size, const int target)
 	}
 		return -1;
 }
+
+int interpolationSearchArray(const int* array, const int size, const int target) {
+	if (size == 0) {
+		return -1;
+	}
+	else if (size == 1) {
+		if (array[0] == target) {
+			return 0;
+		}
+		else return -1;
+	}
+	else if (size == 2) {
+		for (int i = 0;i < size;++i) {
+			if (array[i] == target) {
+				return i;
+			}
+		}
+		return -1;
+	}
+	else {
+		int startPointer = 0;
+		int endPointer = size - 1;
+		int interpolationProbePointer = startPointer + static_cast<int>(
+			(static_cast<long long>(target - array[startPointer]) * (endPointer - startPointer)) /
+			(array[endPointer] - array[startPointer])
+			);
+
+		while (startPointer <= endPointer && target >= array[startPointer] && target <= array[endPointer]) {
+
+			if (array[startPointer] == array[endPointer]) {
+				if (array[startPointer] == target) {
+					return startPointer;
+				}
+				return -1;
+			}
+
+			interpolationProbePointer = startPointer + static_cast<int>(
+				(static_cast<long long>(target - array[startPointer]) * (endPointer - startPointer)) /
+				(array[endPointer] - array[startPointer])
+				);
+			if (target < array[interpolationProbePointer]) {
+				endPointer = interpolationProbePointer - 1;
+			}
+			else if (target > array[interpolationProbePointer]) {
+				startPointer = interpolationProbePointer + 1;
+			}
+			else if (array[interpolationProbePointer] == target) {
+				return interpolationProbePointer;
+			}
+		}
+	}
+	return -1;
+}

@@ -9,6 +9,7 @@ void log(int number);
 void log(char symbol);
 void const printArray(const int* arrayForPrinting, int size);
 void const printArrayCluster(const int* arrayForPrinting, int startPoint, int endPoint);
+void printArrayWithIndexes(const int* array, const int size);
 void printVector(const std::vector<int>& vector);
 void swapValues(int& a, int& b);
 void swapValuesInArrayByIndex(int* array, int firstValuePosition, int secondValuePosition);
